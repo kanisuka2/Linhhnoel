@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Merry Christmas Linh 🎄</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#300040,#000);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:"Segoe UI",sans-serif;
+  color:white;
+}
+
+/* ===== TIÊU ĐỀ ===== */
+h1{
+  margin-bottom:20px;
+  color:#ff6fae;
+  text-shadow:0 0 20px #ff6fae;
+}
+
+/* ===== CÂY THÔNG ===== */
+.tree{
+  position:relative;
+  width:220px;
+  height:320px;
+}
+
+.layer{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-bottom:80px solid #0a7a3d;
+  animation:glow 2s infinite alternate;
+}
+
+.layer:nth-child(1){ top:0; transform:translateX(-50%) scale(0.7);}
+.layer:nth-child(2){ top:50px; }
+.layer:nth-child(3){ top:110px; transform:translateX(-50%) scale(1.2);}
+
+@keyframes glow{
+  from{filter:brightness(1)}
+  to{filter:brightness(1.25)}
+}
+
+/* ⭐ SAO */
+.star{
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:42px;
+  color:gold;
+  text-shadow:0 0 30px gold;
+  animation:star 1.5s infinite alternate;
+}
+@keyframes star{
+  to{transform:translateX(-50%) scale(1.2)}
+}
+
+/* 🎄 GỐC CÂY */
+.trunk{
+  width:40px;
+  height:40px;
+  background:#6b3e1e;
+  margin:auto;
+  border-radius:5px;
+}
+
+/* 💬 CHỮ */
+.message{
+  margin-top:20px;
+  font-size:18px;
+  display:none;
+  text-shadow:0 0 10px pink;
+}
+
+/* ❄ TUYẾT */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:white;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+/* ❤️ TIM */
+.heart{
+  position:fixed;
+  color:hotpink;
+  animation:float 3s forwards;
+}
+@keyframes float{
+  to{transform:translateY(-120px) scale(1.5);opacity:0}
+}
+
+/* 🔊 LỚP CHẠM MỞ NHẠC */
+#startScreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:10;
+  text-align:center;
+}
+
+#startScreen button{
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  font-size:18px;
+  box-shadow:0 0 25px rgba(255,120,150,.8);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Merry Christmas, Linh 🎄</h1>
+
+<div class="tree" onclick="showMsg()">
+  <div class="star">⭐</div>
+  <div class="layer"></div>
+  <div class="layer"></div>
+  <div class="layer"></div>
+</div>
+<div class="trunk"></div>
+
+<div class="message" id="msg">
+💖 Chúc em Giáng Sinh an lành, ấm áp và thật nhiều yêu thương 💖
+</div>
+
+<input id="name" placeholder="Gõ tên Linh rồi Enter 🎁">
+
+<!-- 🎵 NHẠC GIÁNG SINH VUI -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/12/01/audio_59b6b1b0b4.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔊 MÀN HÌNH CHẠM -->
+<div id="startScreen">
+  <h2>🎁 Chạm để mở quà Noel 🎄</h2>
+  <p>(Bật nhạc + hiệu ứng)</p>
+  <button onclick="startMusic()">Mở quà 🎶</button>
+</div>
+
+<script>
+const music=document.getElementById("music");
+const startScreen=document.getElementById("startScreen");
+
+/* 💻 PC: tự phát */
+window.addEventListener("load",()=>{
+  music.play().then(()=>startScreen.style.display="none").catch(()=>{});
+});
+
+/* 📱 Mobile: bắt buộc chạm */
+function startMusic(){
+  music.play();
+  startScreen.style.display="none";
+}
+
+/* ❄ TUYẾT */
+for(let i=0;i<70;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=8+Math.random()*16+"px";
+  s.style.animationDuration=3+Math.random()*5+"s";
+  document.body.appendChild(s);
+}
+
+/* 💬 */
+function showMsg(){
+  document.getElementById("msg").style.display="block";
+}
+
+/* ❤️ TIM */
+document.getElementById("name").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    for(let i=0;i<25;i++){
+      let h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="❤";
+      h.style.left=Math.random()*100+"vw";
+      h.style.top="70vh";
+      h.style.fontSize=14+Math.random()*20+"px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),3000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
